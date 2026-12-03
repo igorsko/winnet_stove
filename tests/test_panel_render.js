@@ -146,4 +146,13 @@ panel.hass = { ...panel._hass, locale: { language: "sl" } };
 panel._last = "";
 panel.render();
 assert.match(panel.shadowRoot.innerHTML, /Pellet and prices/);
+// The native HA component owns viewport visibility and dispatches the sidebar
+// toggle event. Every tab must keep the same native navigation entry point.
+for (const tab of ["control", "consumption", "refills", "maintenance", "settings"]) {
+  panel._activeTab = tab;
+  panel._last = "";
+  panel.render();
+  assert.equal((panel.shadowRoot.innerHTML.match(/<ha-menu-button><\/ha-menu-button>/g) || []).length, 1);
+  assert.match(panel.shadowRoot.innerHTML, /class="header-title"><ha-menu-button>/);
+}
 console.log("WiNET panel render smoke tests passed");

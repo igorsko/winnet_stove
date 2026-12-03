@@ -902,6 +902,8 @@ class WinetStovePanel extends HTMLElement {
         .maintenance-item {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid var(--divider-color);}
         .maintenance-item small {color:var(--secondary-text-color);}
         .header { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 26px; }
+        .header-title { display:flex; align-items:center; gap:0; min-width:0; }
+        .header-title ha-menu-button { flex:0 0 auto; }
         h1 { margin: 4px 0; font-size: 28px; letter-spacing: -.5px; }
         h2 { margin: 6px 0 0; font-size: 19px; }
         .eyebrow { color: var(--secondary-text-color); font-size: 11px; letter-spacing: 1.6px; font-weight: 700; }
@@ -958,7 +960,7 @@ class WinetStovePanel extends HTMLElement {
       </style>
       <main class="wrap">\n        ${modal}
         <div class="header">
-          <div><span class="eyebrow">${this.tr("subtitle")}</span><h1>WiNET Stove</h1></div>
+          <div class="header-title"><ha-menu-button></ha-menu-button><div><span class="eyebrow">${this.tr("subtitle")}</span><h1>WiNET Stove</h1></div></div>
           ${this._panel.config?.lovelace_available ?
             `<a class="small-link" href="/winnet-stove-dashboard">${this.tr("lovelace")}</a>` : ""}
         </div>

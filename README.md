@@ -319,3 +319,11 @@ The manifest version and `manifest_version.py` version must be kept in sync
 when publishing future releases.
 
 
+
+### Mobile navigation (1.3.10)
+
+The common panel header now includes Home Assistant's native `ha-menu-button`,
+which opens the main sidebar on narrow viewports or when the sidebar is hidden,
+according to Home Assistant's own navigation preferences. It is available on
+all WiNET Stove tabs. No custom swipe handlers are added; Home Assistant retains
+control of touch navigation and desktop sidebar visibility.
